@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do They Love You? | The Ultimate Love Analyzer & Roast Machine</title>
+  <meta name="description"
+    content="Find out if your crush is secretly obsessed or if you are fighting for your life in the friendzone. Playful, viral love calculator and AI roast.">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Do They Love You? | The Ultimate Love Analyzer & Roast Machine">
+  <meta property="og:description"
+    content="Find out if your crush is secretly obsessed or if you are fighting for your life in the friendzone. Playful, viral love calculator and AI roast.">
+  <meta property="og:image" content="https://dotheyloveme.com/og-image.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="Do They Love You? | The Ultimate Love Analyzer & Roast Machine">
+  <meta property="twitter:description"
+    content="Find out if your crush is secretly obsessed or if you are fighting for your life in the friendzone. Playful, viral love calculator and AI roast.">
+
+  <!-- Google Fonts: Outfit & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Floating Hearts Background Container (Managed by JS/CSS) -->
+  <div id="hearts-bg" class="hearts-bg" aria-hidden="true"></div>
+
+  <!-- Ambient Radial Glows -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <!-- Persistent Sound Toggle Button -->
+  <button id="sound-toggle-btn" class="sound-toggle" aria-label="Toggle Sound (Muted)">
+    <span class="sound-icon">🔇</span>
+  </button>
+
+  <!-- Fake Pop-up Notifications Overlay -->
+  <div id="notif-popup-container" class="notif-popup-container" aria-live="assertive"></div>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- 1. LANDING SCREEN -->
+    <section id="landing-screen" class="screen active">
+      <div class="hero-content">
+        <div class="love-badge-container">
+          <span class="love-badge">🔥 VIRAL RELATIONSHIP ROASTER</span>
+        </div>
+        <h1 class="hero-title">
+          Do They <br><span class="gradient-text">Love You?</span>
+        </h1>
+        <p class="hero-subtitle">
+          Find out if your crush is secretly obsessed, high-key liking you, or if you're fighting for your life in the
+          friendzone.
+        </p>
+      </div>
+
+      <div class="bezel-card-outer">
+        <div class="bezel-card-inner landing-form-inner">
+
+          <!-- YOUR DETAILS -->
+          <div class="form-section-title">Your Details</div>
+
+          <div class="input-group">
+            <label for="user-name">Your Name</label>
+            <input type="text" id="user-name" placeholder="Type your name..." autocomplete="off" spellcheck="false"
+              maxlength="20">
+          </div>
+
+          <div class="input-group">
+            <label>Your Gender</label>
+            <div class="gender-selector">
+              <label class="gender-pill">
+                <input type="radio" name="user-gender" value="male" checked>
+                <span>👨 Male</span>
+              </label>
+              <label class="gender-pill">
+                <input type="radio" name="user-gender" value="female">
+                <span>👩 Female</span>
+              </label>
+              <label class="gender-pill">
+                <input type="radio" name="user-gender" value="other">
+                <span>🏳️ Other</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-divider" aria-hidden="true"></div>
+
+          <!-- THEIR DETAILS -->
+          <div class="form-section-title">Their Details</div>
+
+          <div class="input-group">
+            <label for="crush-name">Their Name</label>
+            <input type="text" id="crush-name" placeholder="Type their name..." autocomplete="off" spellcheck="false"
+              maxlength="20">
+          </div>
+
+          <div class="input-group">
+            <label>Their Gender</label>
+            <div class="gender-selector">
+              <label class="gender-pill">
+                <input type="radio" name="crush-gender" value="male">
+                <span>👨 Male</span>
+              </label>
+              <label class="gender-pill">
+                <input type="radio" name="crush-gender" value="female" checked>
+                <span>👩 Female</span>
+              </label>
+              <label class="gender-pill">
+                <input type="radio" name="crush-gender" value="other">
+                <span>🏳️ Other</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-divider" aria-hidden="true"></div>
+
+          <!-- RELATIONSHIP SELECTOR -->
+          <div class="input-group">
+            <label for="relationship-type">Relationship Status</label>
+            <div class="custom-select-wrapper">
+              <select id="relationship-type" class="custom-select">
+                <option value="Crush" selected>❤️ Crush</option>
+                <option value="Boyfriend">💕 Boyfriend</option>
+                <option value="Girlfriend">💖 Girlfriend</option>
+                <option value="Husband">💍 Husband</option>
+                <option value="Wife">💎 Wife</option>
+                <option value="Situationship">🥰 Situationship</option>
+                <option value="Talking Stage">👀 Talking Stage</option>
+                <option value="Best Friend">🤝 Best Friend</option>
+                <option value="Ex">😅 Ex</option>
+                <option value="Ex Crush">💔 Ex Crush</option>
+                <option value="Secret Crush">😍 Secret Crush</option>
+                <option value="Classmate">🎓 Classmate</option>
+                <option value="Coworker">💼 Coworker</option>
+                <option value="Neighbor">🏠 Neighbor</option>
+                <option value="Online Friend">🌐 Online Friend</option>
+                <option value="Gaming Friend">🎮 Gaming Friend</option>
+                <option value="Instagram Crush">📱 Instagram Crush</option>
+                <option value="Snapchat Crush">🎵 Snapchat Crush</option>
+                <option value="Someone I Just Met">💬 Someone I Just Met</option>
+                <option value="It's Complicated">✨ It's Complicated</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="start-analysis-btn" class="btn btn-primary btn-submit-relationship"
+            aria-label="Analyze Our Connection">
+            <span>❤️ Analyze Our Connection</span>
+            <span class="btn-icon" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. QUIZ SCREEN -->
+    <section id="quiz-screen" class="screen">
+      <header class="quiz-header">
+        <button id="back-to-landing-btn" class="btn-back" aria-label="Go back to landing screen">
+          <span aria-hidden="true">←</span> Back
+        </button>
+        <div class="progress-container">
+          <div class="progress-bar-wrapper">
+            <div id="quiz-progress-bar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+              aria-valuemax="100"></div>
+          </div>
+          <span id="quiz-progress-text" class="progress-text">Q 1/15</span>
+        </div>
+      </header>
+
+      <div class="quiz-body">
+        <div class="question-container">
+          <h2 id="question-text" class="question-title">How do they react when you walk into the room?</h2>
+        </div>
+
+        <div id="options-container" class="options-grid">
+          <!-- Options will be dynamically populated here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI ANALYSIS SCREEN -->
+    <section id="analysis-screen" class="screen">
+      <div class="analysis-wrapper">
+        <div class="radar-container">
+          <div class="radar-outer-ring">
+            <div class="radar-scanner"></div>
+            <div class="radar-core">❤️</div>
+          </div>
+        </div>
+
+        <h2 class="analysis-title">Analyzing Compatibility</h2>
+        <div class="bezel-card-outer loading-card">
+          <div class="bezel-card-inner">
+            <div class="loading-bar-wrapper">
+              <div id="analysis-progress-bar" class="loading-progress"></div>
+            </div>
+            <div id="analysis-status" class="loading-status">Booting neural connection engine...</div>
+          </div>
+        </div>
+        <!-- AI thoughts text -->
+        <p id="analysis-thoughts" class="analysis-thoughts">AI is thinking...</p>
+      </div>
+    </section>
+
+    <!-- 4. RESULT SCREEN (Scrollable Report) -->
+    <section id="result-screen" class="screen scrollable-report">
+      <div class="result-header">
+        <span class="result-celebration-title">🎉 THE VERDICT IS IN</span>
+      </div>
+
+      <!-- MAIN COMPATIBILITY SCORE CARD -->
+      <div class="bezel-card-outer result-card-outer">
+        <div class="bezel-card-inner result-card-inner">
+          <div class="score-reveal-wrapper">
+            <div class="score-radial-progress">
+              <svg viewBox="0 0 160 160">
+                <circle class="score-circle-bg" cx="80" cy="80" r="70"></circle>
+                <circle id="score-circle-fill" class="score-circle-fill" cx="80" cy="80" r="70"></circle>
+              </svg>
+              <div class="score-percentage-container">
+                <span id="score-number" class="score-number">0%</span>
+                <span class="score-label">compatibility</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Random Badges Grid -->
+          <div id="badge-container" class="result-badges-grid">
+            <!-- Badges will dynamically animate in here -->
+          </div>
+
+          <h2 id="result-title" class="result-main-title">They High-Key Love You!</h2>
+          <p id="result-explanation" class="result-text-explanation">
+            There are major sparks here. The vibe is immaculate, they're just waiting for someone to make the move.
+          </p>
+
+          <div class="roast-divider" aria-hidden="true"></div>
+
+          <!-- Savage Roasts Pool (1-3 rendered) -->
+          <div class="roasts-wrapper">
+            <span class="roast-tag">💀 REALITY CHECK </span>
+            <div id="roasts-container" class="roasts-container">
+              <!-- Random roasts will be appended here -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW SECTION: LOVE RADAR GAUGES -->
+      <div class="section-title-wrapper">
+        <span class="section-emoji" aria-hidden="true">✨</span>
+        <h3 class="section-heading">Love Radar</h3>
+      </div>
+      <div class="bezel-card-outer">
+        <div class="bezel-card-inner love-radar-inner">
+          <div class="gauge-group">
+            <div class="gauge-label-wrapper">
+              <span class="gauge-label">Hope Meter ❤️</span>
+              <span id="gauge-hope-val" class="gauge-value">0%</span>
+            </div>
+            <div class="gauge-bar-track">
+              <div id="gauge-hope" class="gauge-bar-fill fill-pink"></div>
+            </div>
+          </div>
+
+          <div class="gauge-group">
+            <div class="gauge-label-wrapper">
+              <span class="gauge-label">Reality Meter 🧠</span>
+              <span id="gauge-reality-val" class="gauge-value">0%</span>
+            </div>
+            <div class="gauge-bar-track">
+              <div id="gauge-reality" class="gauge-bar-fill fill-purple"></div>
+            </div>
+          </div>
+
+          <div class="gauge-group">
+            <div class="gauge-label-wrapper">
+              <span class="gauge-label">Delusion Meter 🤡</span>
+              <span id="gauge-delusion-val" class="gauge-value">0%</span>
+            </div>
+            <div class="gauge-bar-track">
+              <div id="gauge-delusion" class="gauge-bar-fill fill-red"></div>
+            </div>
+          </div>
+
+          <div class="gauge-group">
+            <div class="gauge-label-wrapper">
+              <span class="gauge-label">Chemistry Meter ✨</span>
+              <span id="gauge-chemistry-val" class="gauge-value">0%</span>
+            </div>
+            <div class="gauge-bar-track">
+              <div id="gauge-chemistry" class="gauge-bar-fill fill-pink-purple"></div>
+            </div>
+          </div>
+
+          <div class="gauge-group">
+            <div class="gauge-label-wrapper">
+              <span class="gauge-label">Texting Balance 💬</span>
+              <span id="gauge-texting-val" class="gauge-value">0%</span>
+            </div>
+            <div class="gauge-bar-track">
+              <div id="gauge-texting" class="gauge-bar-fill fill-blue"></div>
+            </div>
+          </div>
+
+          <div class="gauge-group">
+            <div class="gauge-label-wrapper">
+              <span class="gauge-label">Green Flags 🌿</span>
+              <span id="gauge-green-val" class="gauge-value">0%</span>
+            </div>
+            <div class="gauge-bar-track">
+              <div id="gauge-green" class="gauge-bar-fill fill-green"></div>
+            </div>
+          </div>
+
+          <div class="gauge-group">
+            <div class="gauge-label-wrapper">
+              <span class="gauge-label">Red Flags 🚩</span>
+              <span id="gauge-red-val" class="gauge-value">0%</span>
+            </div>
+            <div class="gauge-bar-track">
+              <div id="gauge-red" class="gauge-bar-fill fill-orange"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW SECTION: FAKE AI PERSONALITY REPORT -->
+      <div class="section-title-wrapper">
+        <span class="section-emoji" aria-hidden="true">🧠</span>
+        <h3 class="section-heading">AI Diagnosis</h3>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-card-outer col-span-2">
+          <div class="bento-card-inner">
+            <span class="bento-label">Relationship Status</span>
+            <span id="report-status" class="bento-highlight-text">Complicated (mostly by you)</span>
+          </div>
+        </div>
+
+        <div class="bento-card-outer">
+          <div class="bento-card-inner">
+            <span class="bento-label">Delusion level</span>
+            <span id="report-delusion" class="bento-value-text">97%</span>
+          </div>
+        </div>
+
+        <div class="bento-card-outer">
+          <div class="bento-card-inner">
+            <span class="bento-label">Overthinking</span>
+            <span id="report-overthinking" class="bento-value-text text-pink">Extreme</span>
+          </div>
+        </div>
+
+        <div class="bento-card-outer">
+          <div class="bento-card-inner">
+            <span class="bento-label">Text First Prob</span>
+            <span id="report-text-first" class="bento-value-text text-red">2%</span>
+          </div>
+        </div>
+
+        <div class="bento-card-outer">
+          <div class="bento-card-inner">
+            <span class="bento-label">Double Text Risk</span>
+            <span id="report-double-text" class="bento-value-text text-purple">99%</span>
+          </div>
+        </div>
+
+        <div class="bento-card-outer col-span-2">
+          <div class="bento-card-inner">
+            <span class="bento-label">Reality check needed</span>
+            <span id="report-reality-check" class="bento-status-badge badge-urgent">URGENT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW SECTION: FAKE FUTURE TIMELINE -->
+      <div class="section-title-wrapper">
+        <span class="section-emoji" aria-hidden="true">📅</span>
+        <h3 class="section-heading">Your Timeline</h3>
+      </div>
+      <div class="timeline-container">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content-outer">
+            <div class="timeline-content-inner">
+              <span class="timeline-time">Tomorrow</span>
+              <p id="timeline-tomorrow" class="timeline-desc">You'll check if they viewed your story before brushing
+                your teeth.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content-outer">
+            <div class="timeline-content-inner">
+              <span class="timeline-time">In 3 Days</span>
+              <p id="timeline-3days" class="timeline-desc">You'll analyze old text messages like Bitcoin charts looking
+                for signs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content-outer">
+            <div class="timeline-content-inner">
+              <span class="timeline-time">Next Week</span>
+              <p id="timeline-nextweek" class="timeline-desc">You'll convince yourself "they're just shy" to ease the
+                pain.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content-outer">
+            <div class="timeline-content-inner">
+              <span class="timeline-time">Next Month</span>
+              <p id="timeline-nextmonth" class="timeline-desc">You'll retake this quiz hoping the algorithm updates your
+                score.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW SECTION: ATTACKS PROGRESS (UNLOCKABLES LEVELING) -->
+      <div class="section-title-wrapper">
+        <span class="section-emoji" aria-hidden="true">🏆</span>
+        <h3 class="section-heading">Your Rank</h3>
+      </div>
+      <div class="bezel-card-outer">
+        <div class="bezel-card-inner level-card-inner">
+          <div class="level-info">
+            <div class="level-badge-pill">
+              <span id="user-level" class="level-num">Lvl 1</span>
+            </div>
+            <div class="level-titles">
+              <span id="user-title" class="level-title-name">Hopeless Romantic</span>
+              <span class="level-subtitle">Rank calculated from quiz runs</span>
+            </div>
+          </div>
+          <div class="level-progress-wrapper">
+            <div class="level-progress-track">
+              <div id="level-progress" class="level-progress-fill" style="width: 0%;"></div>
+            </div>
+            <span id="level-progress-text" class="level-progress-value">0/5 Runs to Level Up</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOCIAL SHARE HOOKS -->
+      <div class="social-hooks-box">
+        <p id="social-hook-text" class="social-hook-text">😂 Send this to your most delusional friend right now.</p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions-grid">
+        <button id="download-card-btn" class="btn btn-secondary">
+          <span class="btn-icon">⬇️</span>
+          <span>Download Story</span>
+        </button>
+        <button id="share-btn" class="btn btn-primary">
+          <span class="btn-icon">🔗</span>
+          <span>Share Link</span>
+        </button>
+        <button id="play-again-btn" class="btn btn-text">
+          <span>Play Again</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- EASTER EGG: CRASH SCREEN (0.5% PROBABILITY) -->
+    <section id="crash-screen" class="screen crash-view">
+      <div class="crash-container">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="terminal-title">system_error.log</span>
+        </div>
+        <div class="terminal-body">
+          <p class="terminal-text error">>>> [FATAL_ERROR] COMPATIBILITY_BUFFER_OVERFLOW</p>
+          <p class="terminal-text">>>> Initializing diagnosis sweep...</p>
+          <p class="terminal-text">>>> User Delusion Index: ERROR_INFINITY</p>
+          <p class="terminal-text">>>> System crashed because your situation is too confusing.</p>
+          <p class="terminal-text warning">>>> [REASON] Crush behavior logs contradict all known laws of logic.</p>
+          <p class="terminal-text">>>> Attempting reboot...</p>
+          <button id="crash-reboot-btn" class="btn btn-secondary crash-btn">
+            <span>Force System Restart</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EASTER EGG: IMPOSSIBLE PLOT TWIST SCREEN (1% / 0.1% PROBABILITY) -->
+    <section id="plot-twist-screen" class="screen plot-twist-view">
+      <div class="bezel-card-outer plot-twist-card">
+        <div class="bezel-card-inner">
+          <div class="radar-core pulse-heart">❤️</div>
+          <h2 id="plot-twist-title" class="plot-twist-heading">PLOT TWIST!</h2>
+          <h3 id="plot-twist-subtitle" class="plot-twist-sub">They actually like you.</h3>
+          <p id="plot-twist-explanation" class="plot-twist-text">
+            Impossible. The AI scans show 99% genuine, raw connection. There is literally no reason for you to be taking
+            this quiz.
+          </p>
+          <div class="roast-divider"></div>
+          <p id="plot-twist-action" class="plot-twist-action-text">
+            👉 **Go text them right now.** Stop hiding behind this web app.
+          </p>
+          <button id="plot-twist-ok-btn" class="btn btn-primary">
+            <span>I'm Going To Text Them</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Offscreen Canvas for Spotify Wrapped-Style Story Generation -->
+  <canvas id="story-canvas" class="hidden-canvas" width="1080" height="1920"></canvas>
+
+  <!-- Canvas for Confetti System -->
+  <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+
+</html>
