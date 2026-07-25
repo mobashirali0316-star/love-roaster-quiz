@@ -738,10 +738,10 @@ function setupEventListeners() {
   elements.soundToggleBtn.addEventListener("click", () => {
     isMuted = !isMuted;
     if (isMuted) {
-      elements.soundToggleBtn.innerHTML = "🔇";
+      elements.soundToggleBtn.innerHTML = '<span class="sound-icon">🔇</span>';
       elements.soundToggleBtn.setAttribute("aria-label", "Toggle Sound (Muted)");
     } else {
-      elements.soundToggleBtn.innerHTML = "🔊";
+      elements.soundToggleBtn.innerHTML = '<span class="sound-icon">🔊</span>';
       elements.soundToggleBtn.setAttribute("aria-label", "Toggle Sound (Unmuted)");
       // Play a quick test sound to verify context
       playSound("pop");
