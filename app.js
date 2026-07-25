@@ -514,7 +514,12 @@ const elements = {
   
   // Easter egg reboot / ok button
   crashRebootBtn: document.getElementById("crash-reboot-btn"),
-  plotTwistOkBtn: document.getElementById("plot-twist-ok-btn")
+  plotTwistOkBtn: document.getElementById("plot-twist-ok-btn"),
+  
+  // Card Preview Modal Elements
+  cardPreviewModal: document.getElementById("card-preview-modal"),
+  closeModalBtn: document.getElementById("close-modal-btn"),
+  modalCardImage: document.getElementById("modal-card-image")
 };
 
 // --- 7. INITIALIZATION ---
@@ -828,6 +833,16 @@ function setupEventListeners() {
     playSound("reset");
     resetState();
     goToScreen("landing");
+  });
+
+  // Card Preview Modal Close listeners
+  elements.closeModalBtn.addEventListener("click", () => {
+    elements.cardPreviewModal.classList.remove("active");
+  });
+  elements.cardPreviewModal.addEventListener("click", (e) => {
+    if (e.target === elements.cardPreviewModal) {
+      elements.cardPreviewModal.classList.remove("active");
+    }
   });
 }
 
@@ -1589,13 +1604,22 @@ function downloadSocialCard() {
     ctx.font = "700 24px 'Outfit', sans-serif";
     ctx.fillText("PLAY AT: DOTHEYLOVEME.COM", width / 2, height - 85);
 
-    // Trigger Download Link
+    // Set image source and show modal
     const image = canvas.toDataURL("image/png");
-    const link = document.createElement("a");
-    link.download = `love_analyzer_${targetName.toLowerCase()}.png`;
-    link.href = image;
-    link.click();
-    showToast("💾 Saved to camera roll!");
+    elements.modalCardImage.src = image;
+    elements.cardPreviewModal.classList.add("active");
+    elements.cardPreviewModal.setAttribute("aria-hidden", "false");
+    
+    // Fallback: Try direct download on desktop browsers
+    if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      const link = document.createElement("a");
+      link.download = `love_analyzer_${targetName.toLowerCase()}.png`;
+      link.href = image;
+      link.click();
+      showToast("💾 Share card downloaded!");
+    } else {
+      showToast("📸 Tap & hold to save image!");
+    }
   });
 }
 
@@ -1755,6 +1779,9 @@ function resetState() {
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   canvas.classList.remove("active");
+
+  elements.cardPreviewModal.classList.remove("active");
+  elements.cardPreviewModal.setAttribute("aria-hidden", "true");
 }
 
 function clampValue(val, max) {
